@@ -13,6 +13,7 @@ const fileRoutes = require("./routes/fileRoutes");
 const subjectRoutes = require("./routes/subjectRoutes");
 const quizRoutes = require("./routes/quizRoutes");
 const chapterRoutes = require('./routes/chapterRoutes');
+const noteRoutes = require('./routes/noteRoutes');
 // ✅ Add this under your other routes
 
 const app = express();
@@ -46,5 +47,6 @@ app.use("/api/files", fileRoutes);
 app.use("/api/subjects", subjectRoutes);
 app.use("/api/quizzes", quizRoutes);
 app.use('/api/chapters', chapterRoutes);
+app.use('/api/notes', noteRoutes);
 const PORT = process.env.PORT || 5001;
 app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));

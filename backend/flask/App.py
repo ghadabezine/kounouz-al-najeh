@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify, session
 import requests
 import openai
 import os
+import json
 from flask_cors import CORS
 
 app = Flask(__name__)
@@ -14,7 +15,7 @@ if not openai.api_key:
     raise SystemExit("Set the OPENAI_API_KEY environment variable first (see backend/.env.example).")
 
 # 🔗 Node.js backend URL (MongoDB + Express)
-NODE_BACKEND_URL = "http://172.20.10.7:5001"
+NODE_BACKEND_URL = os.getenv("NODE_BACKEND_URL", "http://localhost:5001")
 
 
 # 📚 Fetch and combine all file contents for a chapter
@@ -66,7 +67,7 @@ Content:
             messages=[{ "role": "user", "content": prompt }],
             temperature=0.7
         )
-        return eval(response.choices[0].message.content.strip())
+        return json.loads(response.choices[0].message.content.strip())
     except Exception as e:
         print(f"❌ OpenAI error: {e}")
         raise
@@ -75,7 +76,7 @@ Content:
 # 💾 Save quiz to Node.js backend
 def save_quiz_to_backend(chapter_id, quiz):
     try:
-        url = f"{NODE_BACKEND_URL}/api/quizzes/{chapter_id}"
+        url = f"{NODE_BACKEND_URL}/api/quizzes/{chapter_id}/quizzes"
 
         formatted_questions = [
             {
@@ -157,4 +158,4 @@ def chat():
 
 if __name__ == "__main__":
     print("🚀 Flask backend running at http://0.0.0.0:5002")
-    app.run(host="0.0.0.0", port=5002, debug=True)
+    app.run(host="0.0.0.0", port=5002, debug=os.getenv("FLASK_DEBUG") == "1")

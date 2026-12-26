@@ -1,0 +1,5 @@
+flask
+flask-cors
+requests
+# App.py uses the ChatCompletion API, which was removed in openai 1.0
+openai<1

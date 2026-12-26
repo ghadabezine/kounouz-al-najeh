@@ -8,10 +8,8 @@ const protect = async (req, res, next) => {
         try {
             token = req.headers.authorization.split(" ")[1];
 
-            console.log("📢 Received Token:", token); // ✅ Debugging token
 
             const decoded = jwt.verify(token, process.env.JWT_SECRET);
-            console.log("✅ Decoded Token:", decoded); // ✅ Check what the token contains
 
             req.user = await User.findById(decoded.userId).select("-password");
 

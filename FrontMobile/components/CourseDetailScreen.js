@@ -47,7 +47,7 @@ export default function CourseDetailScreen({ route, navigation }) {
   const fetchQuizzes = async (chapterId) => {
     try {
       const response = await axios.get(
-        `http://172.20.10.7:5002/api/quizzes/${chapterId}/quizzes`
+        `http://172.20.10.7:5001/api/quizzes/${chapterId}/quizzes`
       );
       setQuizzes((prev) => ({ ...prev, [chapterId]: response.data }));
     } catch (error) {

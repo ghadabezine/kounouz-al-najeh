@@ -27,7 +27,6 @@ const Login = ({ setIsAuthenticated }) => {
       );
 
       alert(data.message || "✅ Logged in successfully");
-      console.log("Received Token:", data.token);
       setIsAuthenticated(true); // ✅ Update authentication state
     } catch (error) {
       console.error("Login Error:", error.response?.data || error.message);

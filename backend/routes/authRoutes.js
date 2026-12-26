@@ -8,7 +8,6 @@ const router = express.Router();
 
 // ✅ Register User
 router.post("/register", async (req, res) => {
-    console.log("🚀 Incoming request body:", req.body);
 
     const { firstName, lastName, email, password } = req.body;
 
@@ -38,7 +37,6 @@ router.post("/register", async (req, res) => {
 
 // ✅ Login User
 router.post("/login", async (req, res) => {
-    console.log("🔑 Login request body:", req.body);
 
     const { email, password } = req.body;
 

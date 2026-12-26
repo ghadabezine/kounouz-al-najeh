@@ -1,9 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-backend/node_modules
-frontend/node_modules
-FrontMobile/node_modules
+node_modules/
 
 /.pnp
 .pnp.js
@@ -31,3 +29,4 @@ FrontMobile/ios
 .env
 __pycache__/
 *.pyc
+frontend/build/
