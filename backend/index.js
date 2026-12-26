@@ -1,4 +1,8 @@
 require("dotenv").config();
+if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
+  console.error("Set MONGO_URI and JWT_SECRET in backend/.env (see backend/.env.example).");
+  process.exit(1);
+}
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");

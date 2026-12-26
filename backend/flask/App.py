@@ -9,7 +9,9 @@ app.secret_key = os.urandom(24)
 CORS(app)
 
 # 🔐 OpenAI API Key
-openai.api_key = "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"
+openai.api_key = os.getenv("OPENAI_API_KEY")
+if not openai.api_key:
+    raise SystemExit("Set the OPENAI_API_KEY environment variable first (see backend/.env.example).")
 
 # 🔗 Node.js backend URL (MongoDB + Express)
 NODE_BACKEND_URL = "http://172.20.10.7:5001"

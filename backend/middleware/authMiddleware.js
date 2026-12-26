@@ -10,7 +10,7 @@ const protect = async (req, res, next) => {
 
             console.log("📢 Received Token:", token); // ✅ Debugging token
 
-            const decoded = jwt.verify(token, process.env.JWT_SECRET || "defaultsecret");
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
             console.log("✅ Decoded Token:", decoded); // ✅ Check what the token contains
 
             req.user = await User.findById(decoded.userId).select("-password");
